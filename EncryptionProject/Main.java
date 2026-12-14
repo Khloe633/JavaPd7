@@ -9,22 +9,65 @@ class Main {
 
     // This example we are substituting vowels
     // with unicode characters
-   // char[] sub = new char[5];
-   // sub[0] = 'a';
-   // sub[1] = 'e';
-  //  sub[2] = 'i';
-  //  sub[3] = 'o';
-  //  sub[4] = 'u';
+   String[] sub = new String[5];
+  sub[0] = "a";
+  sub[1] = "b";
+  sub[2] = "c";
+  sub[3] = "d";
+  sub[4] = "e";
+  sub[5] = "f";
+  sub[6] = "g";
+  sub[7] = "h";
+  sub[8] = "i";
+  sub[9] = "j";
+  sub[10] = "k";
+  sub[11] = "l";
+  sub[12] = "m";
+  sub[13] = "n";
+  sub[14] = "o";
+  sub[15] = "p";
+  sub[16] = "q";
+  sub[17] = "r";
+  sub[18] = "s";
+  sub[19] = "t";
+  sub[20] = "u";
+  sub[21] = "v";
+  sub[22] = "w";
+  sub[23] = "x";
+  sub[24] = "y";
+  sub[25] = "z";
 
-   // char[] sub2 = new char[5];
-   // sub2[0] = '\u2663';  // Club
-   // sub2[1] = '\u2660';  // Heart
-  //  sub2[2] = '\u2665';  // Spade
-  //  sub2[3] = '\u2666';  // Diamond
-   // sub2[4] = '\u2836';  // Bralle symbol
 
-    //print(indexOf('e',sub));
-//print(indexOf('\u2836',sub2));
+   String[] sub2 = new String[5];
+ sub[0] = "Ꭴ";
+  sub[1] = "$un00";
+  sub[2] = "▬";
+  sub[3] = "▰ ";
+  sub[4] = "ﺊ ";
+  sub[5] = "⇝ ";
+  sub[6] = "␘";
+  sub[7] = "␠";
+  sub[8] = "*";
+  sub[9] = "0";
+  sub[10] = "꒭";
+  sub[11] = "h€€s€ung";
+  sub[12] = "Ǣ";
+  sub[13] = "⠇";
+  sub[14] = "j@ke";
+  sub[15] = "│";
+  sub[16] = "ᛙ";
+  sub[17] = "Jungw0n";
+  sub[18] = "ឦ";
+  sub[19] = "ᚼ";
+  sub[20] = "Ni_ki";
+  sub[21] = "ﬕ";
+  sub[22] = "⠟";
+  sub[23] = "jAy";
+  sub[24] = "$ung";
+  sub[25] = "hOOn";
+
+    print(indexOf('e',sub));
+print(indexOf('\u2836',sub2));
     
    // String file = Input.readFile("Original.txt");
     //String encodedMsg = subEncryption(file,sub,sub2);
@@ -33,7 +76,7 @@ class Main {
    // String decodedMsg = subEncryption(encodedMsg, sub2, sub);
    // Input.writeFile("Decode.txt", decodedMsg);
 
-level1("chicken");
+System.out.println(level1("chicken"));
     
   }
 
@@ -76,7 +119,7 @@ String level1(String txt){
   String sHalf = txt.substring(midpt);
   for(int x=txt.length()-1; x>=0; x--){
       if (!(txt.length()%2 == 0) ){
-        bld += (txt.length()-1) + sHalf + fHalf;
+        bld = (txt.length()-1) + sHalf + fHalf;
       }
       else{
         bld += sHalf + fHalf;
@@ -84,4 +127,9 @@ String level1(String txt){
     }
     return bld;
   }
+
+
+String level2(String txt){
+
+  }  
 }
