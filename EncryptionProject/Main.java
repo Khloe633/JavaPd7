@@ -9,7 +9,7 @@ class Main {
 
     // This example we are substituting vowels
     // with unicode characters
-   String[] sub = new String[5];
+   /*String[] sub = new String[5];
   sub[0] = "a";
   sub[1] = "b";
   sub[2] = "c";
@@ -66,8 +66,8 @@ class Main {
   sub[24] = "$ung";
   sub[25] = "hOOn";
 
-    print(indexOf('e',sub));
-print(indexOf('\u2836',sub2));
+    print(indexOf("e",sub));
+print(indexOf("ﺊ",sub2));
     
    // String file = Input.readFile("Original.txt");
     //String encodedMsg = subEncryption(file,sub,sub2);
@@ -75,9 +75,9 @@ print(indexOf('\u2836',sub2));
 
    // String decodedMsg = subEncryption(encodedMsg, sub2, sub);
    // Input.writeFile("Decode.txt", decodedMsg);
-
+*/
 System.out.println(level1("chicken"));
-    
+ System.out.println(level3("chicken"));   
   }
 
   String subEncryption(String s, char[] sub, char[] sub2){
@@ -129,7 +129,38 @@ String level1(String txt){
   }
 
 
-String level2(String txt){
+/*String level2(String txt, char[] sub, char[] sub2){
+   String bld="";
+    char ch ='\0';
+    int index=0;
+    for(int x=0; x<=txt.length()-1; x++){
+      ch=txt.charAt(x);
+      index=indexOf(ch,sub);
+      if(index!=-1){
+        bld+=sub2[index];
+      }
+      else{
+        bld+=ch;
+      }
+    }
+    return bld;
+  }
+  } */ 
 
-  }  
+
+String level3(String txt){
+  String bld ="";
+  for(int x = 0; x <= txt.length()-1; x+=2){
+    if(!(txt.length()-1%2==0)){
+    bld += txt.substring(x,x+1) + "kpop";
+  }
+  else{
+      bld += "kpop" + txt.substring(x+2,x+3);
+  }
+  }
+  
+  return bld;
+  }
+
+
 }
