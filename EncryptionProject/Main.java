@@ -9,7 +9,7 @@ class Main {
 
     // This example we are substituting vowels
     // with unicode characters
-   /*String[] sub = new String[5];
+   String[] sub = new String[26];
   sub[0] = "a";
   sub[1] = "b";
   sub[2] = "c";
@@ -38,36 +38,36 @@ class Main {
   sub[25] = "z";
 
 
-   String[] sub2 = new String[5];
+   String[] sub2 = new String[26];
  sub[0] = "Ꭴ";
-  sub[1] = "$un00";
+  sub[1] = "\u0024\u0075\u006e\u0030\u0030";
   sub[2] = "▬";
-  sub[3] = "▰ ";
-  sub[4] = "ﺊ ";
-  sub[5] = "⇝ ";
+  sub[3] = "▰";
+  sub[4] = "ﺊ";
+  sub[5] = "⇝";
   sub[6] = "␘";
   sub[7] = "␠";
   sub[8] = "*";
   sub[9] = "0";
   sub[10] = "꒭";
-  sub[11] = "h€€s€ung";
+  sub[11] = "\u0068\u20ac\u20ac\u0073\u20ac\u0075\u006e\u0067";
   sub[12] = "Ǣ";
   sub[13] = "⠇";
-  sub[14] = "j@ke";
-  sub[15] = "│";
+  sub[14] = "\u006a\u0040\u006b\u0065";
+  sub[15] = "x";
   sub[16] = "ᛙ";
-  sub[17] = "Jungw0n";
+  sub[17] = "\u004a\u0075\u006e\u0067\u0077\u0030\u006e";
   sub[18] = "ឦ";
   sub[19] = "ᚼ";
-  sub[20] = "Ni_ki";
+  sub[20] = "\u004e\u0069\u005f\u006b\u0069";
   sub[21] = "ﬕ";
   sub[22] = "⠟";
-  sub[23] = "jAy";
-  sub[24] = "$ung";
-  sub[25] = "hOOn";
+  sub[23] = "\u006a\u0041\u0079";
+  sub[24] = "\u0024\u0075\u006e\u0067";
+  sub[25] = "\u0068\u004f\u004f\u006e";
 
-    print(indexOf("e",sub));
-print(indexOf("ﺊ",sub2));
+      print(indexOfString("e",sub));
+    print(indexOfString("\u0068",sub2));
     
    // String file = Input.readFile("Original.txt");
     //String encodedMsg = subEncryption(file,sub,sub2);
@@ -75,7 +75,7 @@ print(indexOf("ﺊ",sub2));
 
    // String decodedMsg = subEncryption(encodedMsg, sub2, sub);
    // Input.writeFile("Decode.txt", decodedMsg);
-*/
+
 System.out.println(level1("chicken"));
  System.out.println(level3("chicken"));   
   }
@@ -110,7 +110,14 @@ System.out.println(level1("chicken"));
     return (int)(Math.random()*range+lower);
   }
 
-
+int indexOfString(String ch, String arry[]){
+  for(int x =0; x<=arry.length-1; x++){
+    if(arry[x].equals(ch)){
+      return x;
+    }
+  }
+  return -1;
+}
 
 String level1(String txt){
   String bld = "";
@@ -129,13 +136,13 @@ String level1(String txt){
   }
 
 
-/*String level2(String txt, char[] sub, char[] sub2){
+String level2(String txt, String[] sub, String[] sub2){
    String bld="";
-    char ch ='\0';
     int index=0;
+    String ch ="\0";
     for(int x=0; x<=txt.length()-1; x++){
-      ch=txt.charAt(x);
-      index=indexOf(ch,sub);
+      ch=txt.charAt("x");
+      index=indexOfString(ch,sub);
       if(index!=-1){
         bld+=sub2[index];
       }
@@ -145,7 +152,7 @@ String level1(String txt){
     }
     return bld;
   }
-  } */ 
+  
 
 
 String level3(String txt){
