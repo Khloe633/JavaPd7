@@ -9,7 +9,7 @@ class Main {
 
     // This example we are substituting vowels
     // with unicode characters
-   String[] sub = new String[26];
+  String[] sub = new String[26];
   sub[0] = "a";
   sub[1] = "b";
   sub[2] = "c";
@@ -67,7 +67,7 @@ class Main {
   sub[25] = "\u0068\u004f\u004f\u006e";
 
       print(indexOfString("e",sub));
-    print(indexOfString("\u0068",sub2));
+      print(indexOfString("\u0068",sub2));
     
    // String file = Input.readFile("Original.txt");
     //String encodedMsg = subEncryption(file,sub,sub2);
@@ -80,7 +80,7 @@ System.out.println(level1("chicken"));
  System.out.println(level3("chicken"));   
   }
 
-  String subEncryption(String s, char[] sub, char[] sub2){
+  /*String subEncryption(String s, char[] sub, char[] sub2){
     String bld="";
     char ch ='\0';
     int index=0;
@@ -94,12 +94,12 @@ System.out.println(level1("chicken"));
         bld+=ch;
       }
     }
-    return bld;
-  }
+    return bld;*/
   
-  int indexOf(char ch, char[] arry){
+  
+  int indexOf(char ch, String[] arry){
     for(int x=0; x<=arry.length-1; x++){
-      if(arry[x]==ch){
+      if(arry[x]. equals(x) && ch == ch){
         return x;
       }
     }
@@ -139,10 +139,10 @@ String level1(String txt){
 String level2(String txt, String[] sub, String[] sub2){
    String bld="";
     int index=0;
-    String ch ="\0";
+    char ch = '\0';
     for(int x=0; x<=txt.length()-1; x++){
-      ch=txt.charAt("x");
-      index=indexOfString(ch,sub);
+      ch = txt.charAt(x);
+      index=indexOf(ch,sub);
       if(index!=-1){
         bld+=sub2[index];
       }
