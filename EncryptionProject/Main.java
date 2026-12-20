@@ -77,22 +77,16 @@ sub3[5] = "Ni_ki";
 sub3[6] = "jAy";
 sub3[7] = "$unghoon@";
 
-      print(indexOf('e',sub));
-      print(indexOf('⇝',sub2));
 // */
-    
-   // String file = Input.readFile("Original.txt");
-    //String encodedMsg = subEncryption(file,sub,sub2);
-    //Input.writeFile("Encode.txt",encodedMsg);
+    System.out.println("Welcome to our cool and mysterious encryption extravaganza. Enter anything below (in lowercase).");
+   String file = Input.readFile("Original.txt");
+  String encodedMsg = subEncryption(file,sub,sub2,sub3);
+  Input.writeFile("Encode.txt",encodedMsg);
+   String decodedMsg = subEncryption(encodedMsg, sub2, sub, sub3);
+   Input.writeFile("Decode.txt", decodedMsg);
 
-   // String decodedMsg = subEncryption(encodedMsg, sub2, sub);
-   // Input.writeFile("Decode.txt", decodedMsg);
-
-System.out.println(level1("chicken"));
- System.out.println(level3("chicken", sub, sub3));   
- System.out.println(level2("chicken", sub, sub2));
- 
- System.out.println(level4("chicken", sub, sub2));
+System.out.println("Here's your encrypted message: " + encodedMsg);
+System.out.println("Here's your decrypted message: " + decodedMsg);
 
   }
 
@@ -205,6 +199,17 @@ String level3(String txt, char sub[], String sub3[]){
 } 
   return bld;
   }
+
+
+String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
+  String txt1 = level1(txt);
+  String txt2 = level2(txt1, sub, sub2);
+  String txt3 = level3(txt2, sub, sub3);
+  String txt4 = level4(txt3, sub, sub2);
+  return txt4;
+}
+
+
 }
 
 
