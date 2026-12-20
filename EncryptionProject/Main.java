@@ -45,7 +45,7 @@ class Main {
   sub2[2] = '\u25ac';
   sub2[3] = '\u25b0';
   sub2[4] = '\ufe8a';
-  sub2[5] = '\u0020';
+  sub2[5] = '\u0026';
   sub2[6] = '\u2418';
   sub2[7] = '\u2420';
   sub2[8] = '\u002a';
@@ -68,24 +68,26 @@ class Main {
   sub2[25] = '\u004f';
 
 String sub3[] = new String [8];
-sub3[0] = "$un00";
-sub3[1] = "h€€s€ung";
-sub3[2] = "$un00";
-sub3[3] = "j@ke";
-sub3[4] = "Jungw0n";
-sub3[5] = "Ni_ki";
-sub3[6] = "jAy";
-sub3[7] = "$unghoon@";
+sub3[0] = "zunoo";
+sub3[1] = "heeseung";
+sub3[2] = "sunoo";
+sub3[3] = "jake";
+sub3[4] = "Jungwon";
+sub3[5] = "Niki";
+sub3[6] = "jay";
+sub3[7] = "sunghoona";
 
 // */
 //encoding
   //System.out.println("Welcome to our cool and mysterious encryption extravaganza. Enter anything in the original.txt file (in lowercase).");
-      String file = Input.readFile("Original.txt");
-    String encodedMsg = subEncryption(file,sub,sub2);
-    Input.writeFile("Encode.txt",encodedMsg);
+      String msg = "chicken pox monkey sox whatever you want to say";
+      //String file = Input.readFile(msg);
+    String encodedMsg = subEncryption(msg,sub,sub2, sub3);
+    System.out.println("Encoded message: " + encodedMsg);
 
-    String decodedMsg = subEncryption(encodedMsg, sub2, sub);
-    Input.writeFile("Decode.txt", decodedMsg);
+    String decodedMsg = subEncryption(encodedMsg, sub2, sub, sub3);
+    System.out.println("Decoded message: " + decodedMsg);
+    //Input.writeFile("Decode.txt", decodedMsg);
 
   }
 
@@ -185,7 +187,7 @@ String level3(String txt, char sub[], String sub3[]){
   return bld;
   }
 
-
+/*
 String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
   String txt1 = level1(txt);
   String txt2 = level2(txt1, sub, sub2);
@@ -193,7 +195,97 @@ String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
   String txt4 = level4(txt3, sub, sub2);
   return txt4;
 }
+*/
 
+String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
+String bld = "";
+  int midpt = txt.length()/2;
+  String fHalf = txt.substring(0, midpt);
+  String sHalf = txt.substring(midpt);
+      if (!(txt.length()%2 == 0) ){
+        bld = (txt.length()-1) + sHalf + fHalf;
+      }
+      else{
+        bld = sHalf + fHalf;
+      }
+    
+    char ch ='\0';
+    int index=0;
+    for(int x=0; x<=txt.length()-1; x++){
+      ch = txt.charAt(x);
+      index = indexOf(ch,sub);
+      if(index!=-1){
+        bld += sub2[index];
+      }
+      else{
+        bld+=ch;
+      }
+    }
+  for(int x = 0; x <= txt.length()-2; x+=2){
+      int randomString = randInt(0,7);
+    if(!((txt.length()-1 )%2==0)){
+    bld = txt.substring(x,x+1) + sub3[randomString];
+  }
+  else{
+      bld = sub3[randomString] + txt.substring(x+2,x+3);
+  }
+  }
+  for(int x= 0; x< txt.length()-1; x++){
+      int random = (randInt(1,26));
+    if (index != -1) {
+            bld += sub2[random];
+        } else {
+            bld += ch; 
+  }
+} 
+  return bld;
+}
+
+String decryption (String txt, char sub[], char sub2[], String sub3[]){
+String bld = "";
+char ch ='\0';
+int index=0;
+for(int x= 0; x< txt.length(); x++){
+      int random = (randInt(1,26));
+    if (txt.substring(x,x+1).equals (sub3[random])) {
+            bld += sub[index];
+        } else {
+            bld += ch; 
+  }
+} 
+  for(int x = 0; x <= txt.length()-2; x+=2){
+      int randomString = randInt(0,7);
+    if(!((txt.length()-1 )%2==0)){
+    bld = txt.substring(x,x+1) + sub3[randomString];
+  }
+  else{
+      bld = sub3[randomString] + txt.substring(x+2,x+3);
+  }
+  }
+  
+    for(int x=0; x<=txt.length()-1; x++){
+      ch = txt.charAt(x);
+      index = indexOf(ch,sub);
+      if(index!=-1){
+        bld += sub2[index];
+      }
+      else{
+        bld+=ch;
+      }
+    }
+    int midpt = txt.length()/2;
+  String fHalf = txt.substring(0, midpt);
+  String sHalf = txt.substring(midpt);
+  for(int x=txt.length()-1; x>=0; x--){
+      if (!(txt.length()%2 == 0) ){
+        bld = (txt.length()-1) + sHalf + fHalf;
+      }
+      else{
+        bld += sHalf + fHalf;
+      }
+    }
+    return bld;
+}
 
 }
 
