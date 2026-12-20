@@ -81,25 +81,12 @@ class Main {
 System.out.println(level1("chicken"));
  System.out.println(level3("chicken"));   
  System.out.println(level2("chicken", sub, sub2));
- //System.out.println(level4("chicken", sub[], sub2[]));
+ 
+ System.out.println(level4("chicken", sub, sub2));
 
   }
 
-  /*String subEncryption(String s, char[] sub, char[] sub2){
-    String bld="";
-    char ch ='\0';
-    int index=0;
-    for(int x=0; x<=s.length()-1; x++){
-      ch=s.charAt(x);
-      index=indexOf(ch,sub);
-      if(index!=-1){
-        bld+=sub2[index];
-      }
-      else{
-        bld+=ch;
-      }
-    }
-    return bld;*/
+  
   
   
 int indexOf(char ch, char[] arry){
@@ -175,12 +162,19 @@ String level3(String txt){
   return bld;
   }
 
- /* String level4(String txt, String sub[], String sub2[]){
+  String level4(String txt, char sub[], char sub2[]){
   String bld = "";
-  for(int x=0; x<= txt.length()-1; x++){
-    bld += sub2[randInt(txt.indexOf(x, x+1),txt.indexOf(txt.length()-1))];
+  for(int x= 0; x< txt.length()-1; x++){
+      char ch = txt.charAt(x);
+        int index= indexOf(ch, sub);
+        int random = (randInt(1,26));
+    //bld += sub2[randInt(txt.indexOf(x, x+1),txt.indexOf(txt.length()-1))]; 
+    if (index != -1) {
+            bld += sub2[random];
+        } else {
+            bld += ch; 
   }
+} 
   return bld;
-} */
-
+  }
 }
