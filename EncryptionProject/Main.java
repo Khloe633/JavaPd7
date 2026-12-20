@@ -10,65 +10,65 @@ class Main {
     // This example we are substituting vowels
     // with unicode characters
    // /*
-  String[] sub = new String[26];
-  sub[0] = "a";
-  sub[1] = "b";
-  sub[2] = "c";
-  sub[3] = "d";
-  sub[4] = "e";
-  sub[5] = "f";
-  sub[6] = "g";
-  sub[7] = "h";
-  sub[8] = "i";
-  sub[9] = "j";
-  sub[10] = "k";
-  sub[11] = "l";
-  sub[12] = "m";
-  sub[13] = "n";
-  sub[14] = "o";
-  sub[15] = "p";
-  sub[16] = "q";
-  sub[17] = "r";
-  sub[18] = "s";
-  sub[19] = "t";
-  sub[20] = "u";
-  sub[21] = "v";
-  sub[22] = "w";
-  sub[23] = "x";
-  sub[24] = "y";
-  sub[25] = "z";
+  char[] sub = new char[26];
+  sub[0] = 'a';
+  sub[1] = 'b';
+  sub[2] = 'c';
+  sub[3] = 'd';
+  sub[4] = 'e';
+  sub[5] = 'f';
+  sub[6] = 'g';
+  sub[7] = 'h';
+  sub[8] = 'i';
+  sub[9] = 'j';
+  sub[10] = 'k';
+  sub[11] = 'l';
+  sub[12] = 'm';
+  sub[13] = 'n';
+  sub[14] = 'o';
+  sub[15] = 'p';
+  sub[16] = 'q';
+  sub[17] = 'r';
+  sub[18] = 's';
+  sub[19] = 't';
+  sub[20] = 'u';
+  sub[21] = 'v';
+  sub[22] = 'w';
+  sub[23] = 'x';
+  sub[24] = 'y';
+  sub[25] = 'z';
 
 
-   String[] sub2 = new String[26];
-  sub2[0] = "Ꭴ";
-  sub2[1] = "$un00";
-  sub2[2] = "▬";
-  sub2[3] = "▰";
-  sub2[4] = "ﺊ";
-  sub2[5] = "⇝";
-  sub2[6] = "␘";
-  sub2[7] = "␠";
-  sub2[8] = "*";
-  sub2[9] = "0";
-  sub2[10] = "꒭";
-  sub2[11] = "h€€s€ung";
-  sub2[12] = "Ǣ";
-  sub2[13] = "⠇";
-  sub2[14] = " j@ke";
-  sub2[15] = "x";
-  sub2[16] = "ᛙ";
-  sub2[17] = "Jungw0n";
-  sub2[18] = "ឦ";
-  sub2[19] = "ᚼ";
-  sub2[20] = "Ni_ki";
-  sub2[21] = "ﬕ";
-  sub2[22] = "⠟";
-  sub2[23] = "jAy";
-  sub2[24] = "$ung";
-  sub2[25] = "hOOn";
+   char[] sub2 = new char[26];
+  sub2[0] = '\u0020';
+  sub2[1] = '\u0024';
+  sub2[2] = '\u25ac';
+  sub2[3] = '\u25b0';
+  sub2[4] = '\ufe8a';
+  sub2[5] = '\u0020';
+  sub2[6] = '\u2418';
+  sub2[7] = '\u2420';
+  sub2[8] = '\u002a';
+  sub2[9] = '\u0030';
+  sub2[10] = '\ua4ad';
+  sub2[11] = '\u20ac';
+  sub2[12] = '\u01e2';
+  sub2[13] = '\u2807';
+  sub2[14] = '\u0040';
+  sub2[15] = '\u0073';
+  sub2[16] = '\u16d9';
+  sub2[17] = '\u006a';
+  sub2[18] = '\u17a6';
+  sub2[19] = '\u16bc';
+  sub2[20] = '\u005f';
+  sub2[21] = '\ufb15';
+  sub2[22] = '\u281f';
+  sub2[23] = '\u0041';
+  sub2[24] = '\u0039';
+  sub2[25] = '\u004f';
 
-      print(indexOfString("e",sub));
-      print(indexOfString("\u0068",sub2));
+      print(indexOf('e',sub));
+      print(indexOf('⇝',sub2));
 // */
     
    // String file = Input.readFile("Original.txt");
@@ -80,8 +80,8 @@ class Main {
 
 System.out.println(level1("chicken"));
  System.out.println(level3("chicken"));   
- //System.out.println(level2("chicken", sub[], sub2[]));
- System.out.println(level4("chicken", sub[], sub2[]));
+ System.out.println(level2("chicken", sub, sub2));
+ //System.out.println(level4("chicken", sub[], sub2[]));
 
   }
 
@@ -102,9 +102,9 @@ System.out.println(level1("chicken"));
     return bld;*/
   
   
-  int indexOf(char ch, String[] arry){
+int indexOf(char ch, char[] arry){
     for(int x=0; x<=arry.length-1; x++){
-      if(arry[x]. equals(x) || ch == ch){
+      if(arry[x]==ch){
         return x;
       }
     }
@@ -141,15 +141,16 @@ String level1(String txt){
   }
 
 
-/*String level2(String txt, String[] sub, String[] sub2){
-   String bld="";
+// /* 
+String level2(String txt, char[] sub, char[] sub2){
+  String bld="";
+    char ch ='\0';
     int index=0;
-    char ch = '\0';
     for(int x=0; x<=txt.length()-1; x++){
       ch = txt.charAt(x);
-      index=indexOf(ch,sub);
+      index = indexOf(ch,sub);
       if(index!=-1){
-        bld+=sub2[index];
+        bld += sub2[index];
       }
       else{
         bld+=ch;
@@ -157,7 +158,7 @@ String level1(String txt){
     }
     return bld;
   }
-  */
+  // */
 
 
 String level3(String txt){
@@ -174,12 +175,12 @@ String level3(String txt){
   return bld;
   }
 
-String level4(String txt, String sub[], String sub2[]){
+ /* String level4(String txt, String sub[], String sub2[]){
   String bld = "";
   for(int x=0; x<= txt.length()-1; x++){
     bld += sub2[randInt(txt.indexOf(x, x+1),txt.indexOf(txt.length()-1))];
   }
   return bld;
-}
+} */
 
 }
