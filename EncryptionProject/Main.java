@@ -78,15 +78,14 @@ sub3[6] = "jAy";
 sub3[7] = "$unghoon@";
 
 // */
-    System.out.println("Welcome to our cool and mysterious encryption extravaganza. Enter anything below (in lowercase).");
-   String file = Input.readFile("Original.txt");
-  String encodedMsg = subEncryption(file,sub,sub2,sub3);
-  Input.writeFile("Encode.txt",encodedMsg);
-   String decodedMsg = subEncryption(encodedMsg, sub2, sub, sub3);
-   Input.writeFile("Decode.txt", decodedMsg);
+//encoding
+  //System.out.println("Welcome to our cool and mysterious encryption extravaganza. Enter anything in the original.txt file (in lowercase).");
+      String file = Input.readFile("Original.txt");
+    String encodedMsg = subEncryption(file,sub,sub2);
+    Input.writeFile("Encode.txt",encodedMsg);
 
-System.out.println("Here's your encrypted message: " + encodedMsg);
-System.out.println("Here's your decrypted message: " + decodedMsg);
+    String decodedMsg = subEncryption(encodedMsg, sub2, sub);
+    Input.writeFile("Decode.txt", decodedMsg);
 
   }
 
@@ -151,21 +150,7 @@ String level2(String txt, char[] sub, char[] sub2){
   }
   // */
 
-/*
-String level3(String txt){
-  String bld ="";
-  for(int x = 0; x <= txt.length()-1; x+=2){
-    if(!(txt.length()-1%2==0)){
-    bld += txt.substring(x,x+1) + "kpop";
-  }
-  else{
-      bld += "kpop" + txt.substring(x+2,x+3);
-  }
-  }
-  
-  return bld;
-  }
-*/
+
 
 String level3(String txt, char sub[], String sub3[]){
   String bld ="";
