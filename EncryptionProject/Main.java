@@ -67,6 +67,16 @@ class Main {
   sub2[24] = '\u0039';
   sub2[25] = '\u004f';
 
+String sub3[] = new String [8];
+sub3[0] = "$un00";
+sub3[1] = "h€€s€ung";
+sub3[2] = "$un00";
+sub3[3] = "j@ke";
+sub3[4] = "Jungw0n";
+sub3[5] = "Ni_ki";
+sub3[6] = "jAy";
+sub3[7] = "$unghoon@";
+
       print(indexOf('e',sub));
       print(indexOf('⇝',sub2));
 // */
@@ -79,7 +89,7 @@ class Main {
    // Input.writeFile("Decode.txt", decodedMsg);
 
 System.out.println(level1("chicken"));
- System.out.println(level3("chicken"));   
+ System.out.println(level3("chicken", sub, sub3));   
  System.out.println(level2("chicken", sub, sub2));
  
  System.out.println(level4("chicken", sub, sub2));
@@ -147,7 +157,7 @@ String level2(String txt, char[] sub, char[] sub2){
   }
   // */
 
-
+/*
 String level3(String txt){
   String bld ="";
   for(int x = 0; x <= txt.length()-1; x+=2){
@@ -161,13 +171,31 @@ String level3(String txt){
   
   return bld;
   }
+*/
+
+String level3(String txt, char sub[], String sub3[]){
+  String bld ="";
+  for(int x = 0; x <= txt.length()-2; x+=2){
+    char ch = txt.charAt(x);
+      int index= indexOf(ch, sub);
+      int randomString = randInt(0,7);
+    if(!((txt.length()-1 )%2==0)){
+    bld += txt.substring(x,x+1) + sub3[randomString];
+  }
+  else{
+      bld += sub3[randomString] + txt.substring(x+2,x+3);
+  }
+  }
+  
+  return bld;
+}
 
   String level4(String txt, char sub[], char sub2[]){
   String bld = "";
   for(int x= 0; x< txt.length()-1; x++){
       char ch = txt.charAt(x);
-        int index= indexOf(ch, sub);
-        int random = (randInt(1,26));
+      int index= indexOf(ch, sub);
+      int random = (randInt(1,26));
     //bld += sub2[randInt(txt.indexOf(x, x+1),txt.indexOf(txt.length()-1))]; 
     if (index != -1) {
             bld += sub2[random];
@@ -178,3 +206,6 @@ String level3(String txt){
   return bld;
   }
 }
+
+
+
