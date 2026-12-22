@@ -153,7 +153,7 @@ String level2(String txt, char[] sub, char[] sub2){
   // */
 
 
-
+/*
 String level3(String txt, char sub[], String sub3[]){
   String bld ="";
   for(int x = 0; x <= txt.length()-2; x+=2){
@@ -170,6 +170,8 @@ String level3(String txt, char sub[], String sub3[]){
   
   return bld;
 }
+*/
+
 
   String level4(String txt, char sub[], char sub2[]){
   String bld = "";
@@ -226,6 +228,7 @@ String bld = "";
       }
     }
     //lvl3
+    
 /*
   for(int x = 0; x <= txt.length()-2; x+=2){
       int randomString = randInt(0,7);
