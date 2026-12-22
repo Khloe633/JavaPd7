@@ -229,6 +229,13 @@ String bld = "";
     }
     //lvl3
     
+     txt=bld;
+    bld="";
+    String p = "(287^*&)";
+    for(int x=0; x<= txt.length()-4; x+=4){
+    bld += txt.substring(x,x+4) + p;
+    }
+    
 /*
   for(int x = 0; x <= txt.length()-2; x+=2){
       int randomString = randInt(0,7);
@@ -259,6 +266,14 @@ String bld = "";
 char ch ='\0';
 int index=0;
 
+    String p = ",.#%$!'";
+    for(int x=0; x<= txt.length()-4; x+=4){
+      if(txt.substring(x,x+4).equals(p)){
+        p = txt.substring(x,x+4);
+        bld += p;
+      }
+    
+    }
 
     for(int x=0; x<=txt.length()-1; x++){
       ch = txt.charAt(x);
