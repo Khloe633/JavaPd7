@@ -210,7 +210,6 @@ String bld = "";
         bld = sHalf + fHalf;
       }
     txt=bld;
-    print("1: "+txt);
     bld="";
 
     char ch ='\0';
@@ -249,7 +248,6 @@ String bld = "";
 
   } 
   */
-  print("2: "+bld);
   return bld;
 }
 
@@ -257,26 +255,7 @@ String decryption (String txt, char sub[], char sub2[], String sub3[]){
 String bld = "";
 char ch ='\0';
 int index=0;
-/*
-for(int x= 0; x< txt.length(); x++){
-      int random = (randInt(1,26));
-    if (txt.substring(x,x+1).equals (sub3[random])) {
-            bld += sub[index];
-        } else {
-            bld += ch; 
-  }
-} 
-  for(int x = 0; x <= txt.length()-2; x+=2){
-      int randomString = randInt(0,7);
-    if(!((txt.length()-1 )%2==0)){
-    bld = txt.substring(x,x+1) + sub3[randomString];
-  }
-  else{
-      bld = sub3[randomString] + txt.substring(x+2,x+3);
-  }
-  }
-  */
- print("3a: "+txt);
+
 
     for(int x=0; x<=txt.length()-1; x++){
       ch = txt.charAt(x);
@@ -289,7 +268,6 @@ for(int x= 0; x< txt.length(); x++){
       }
     }
     txt=bld;
-    print("3: "+ txt);
     bld="";
     int midpt = txt.length()/2;
   String fHalf = txt.substring(0, midpt);
@@ -302,7 +280,6 @@ for(int x= 0; x< txt.length(); x++){
         bld = sHalf + fHalf;
       }
     }
-    print("4: "+bld);
     return bld;
 }
 
