@@ -231,7 +231,7 @@ String bld = "";
     
      txt=bld;
     bld="";
-    String p = "(287^*&)";
+    String p = "(287^!')";
     for(int x=0; x<= txt.length()-4; x+=4){
     bld += txt.substring(x,x+4) + p;
     }
