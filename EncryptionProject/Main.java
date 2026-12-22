@@ -40,7 +40,7 @@ class Main {
 
 
    char[] sub2 = new char[26];
-  sub2[0] = '\u0020';
+  sub2[0] = '\u2605';
   sub2[1] = '\u0024';
   sub2[2] = '\u25ac';
   sub2[3] = '\u25b0';
@@ -299,7 +299,7 @@ for(int x= 0; x< txt.length(); x++){
         bld = (txt.length()-1) + sHalf + fHalf;
       }
       else{
-        bld += sHalf + fHalf;
+        bld = sHalf + fHalf;
       }
     }
     print("4: "+bld);
