@@ -189,15 +189,7 @@ String level3(String txt, char sub[], String sub3[]){
   return bld;
   }
 
-/*
-String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
-  String txt1 = level1(txt);
-  String txt2 = level2(txt1, sub, sub2);
-  String txt3 = level3(txt2, sub, sub3);
-  String txt4 = level4(txt3, sub, sub2);
-  return txt4;
-}
-*/
+
 
 String subEncryption(String txt, char sub[], char sub2[], String sub3[]){
   //lvl 1
@@ -236,28 +228,7 @@ String bld = "";
     bld += txt.substring(x,x+4) + p;
     }
     
-/*
-  for(int x = 0; x <= txt.length()-2; x+=2){
-      int randomString = randInt(0,7);
-    if(!((txt.length()-1 )%2==0)){
-    bld = txt.substring(x,x+1) + sub3[randomString];
-  }
-  else{
-      bld = sub3[randomString] + txt.substring(x+2,x+3);
-  }
-  }
-  
-  //lvl4
-  for(int x= 0; x< txt.length()-1; x++){
-      int random = (randInt(1,26));
-    if (index != -1) {
-            bld += sub2[random];
-        } else {
-            bld += ch; 
-    }
 
-  } 
-  */
   return bld;
 }
 
@@ -267,10 +238,10 @@ char ch ='\0';
 int index=0;
 
     String p = ",.#%$!'";
+    String replace = "";
     for(int x=0; x<= txt.length()-4; x+=4){
       if(txt.substring(x,x+4).equals(p)){
-        p = txt.substring(x,x+4);
-        bld += p;
+        bld += replace;
       }
     
     }
